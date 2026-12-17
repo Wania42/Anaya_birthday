@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anaya 💜</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ font-family:'Trebuchet MS',sans-serif;
+ background:linear-gradient(145deg,#f8dfff,#d9c2ff,#f7cce8);
+ overflow:hidden;
+ color:#684078;
+}
+.heart{
+ position:fixed;
+ bottom:-30px;
+ animation:float 8s linear infinite;
+ opacity:.7;
+ pointer-events:none;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.card{
+ width:100%;
+ max-width:420px;
+ min-height:510px;
+ padding:28px 23px;
+ border-radius:30px;
+ background:#fff9;
+ border:2px solid #fff;
+ box-shadow:0 12px 40px #9c65ad35;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ position:relative;
+}
+.page{display:none;animation:appear .7s ease}
+.page.active{display:block}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+h1{
+ color:#9b5cae;
+ font-size:32px;
+}
+p{
+ font-size:17px;
+ line-height:1.8;
+ color:#704b7c;
+}
+.big{font-size:65px}
+button{
+ border:0;
+ border-radius:30px;
+ padding:14px 25px;
+ background:linear-gradient(100deg,#c78ae3,#edacd8);
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:18px;
+ box-shadow:0 5px 14px #a66bb344;
+}
+.tag{
+ font-size:12px;
+ letter-spacing:3px;
+ color:#aa78b8;
+}
+.line{
+ width:65px;
+ height:3px;
+ border-radius:10px;
+ background:#d99ad9;
+ margin:15px auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="page active">
+ <div class="big">🎀💗</div>
+ <p class="tag">A LITTLE SURPRISE FOR YOU</p>
+ <h1>Hey Anaya!</h1>
+ <div class="line"></div>
+ <p>Someone made a little corner of the internet just for you. Are you ready? 🥹</p>
+ <button onclick="next()">Open Your Gift 💌</button>
+</div>
+
+<div class="page">
+ <div class="big">🎂🦋</div>
+ <p class="tag">TODAY IS ALL ABOUT YOU</p>
+ <h1>Happy 17th Birthday!</h1>
+ <div class="line"></div>
+ <p>May your life always be filled with happiness, beautiful surprises, endless laughter and dreams coming true. 💜</p>
+ <button onclick="next()">Continue ✨</button>
+</div>
+
+<div class="page">
+ <div class="big">🏫🌷</div>
+ <p class="tag">A LITTLE FRIENDSHIP STORY</p>
+ <h1>From College to Close Friends</h1>
+ <div class="line"></div>
+ <p>It's actually crazy how we met in college just recently, but somehow became so close in such a short time. Sometimes the best people enter our lives unexpectedly. And I'm really glad our paths crossed. 🥹💗</p>
+ <button onclick="next()">A Little More 💌</button>
+</div>
+
+<div class="page">
+ <div class="big">🫶🏻💞</div>
+ <h1>You're Special!</h1>
+ <div class="line"></div>
+ <p>From random conversations to little college moments, I'm glad we made these memories together. I hope our friendship keeps growing and we create many more beautiful memories. 🎀</p>
+ <button onclick="next()">Next Surprise 🦋</button>
+</div>
+
+<div class="page">
+ <div class="big">💜🐻</div>
+ <p class="tag">YOUR PURPLE WORLD</p>
+ <h1>BTS & Happiness!</h1>
+ <div class="line"></div>
+ <p>May your days be full of your favourite music, your biggest dreams, unexpected happiness and all the little things that make you smile. Keep shining, Anaya! ✨</p>
+ <button onclick="next()">Last Page 💌</button>
+</div>
+
+<div class="page">
+ <div class="big">🌸🎀💗</div>
+ <h1>One Last Thing...</h1>
+ <div class="line"></div>
+ <p>I'm really happy that we met. Even though our friendship is new, it already feels special. Never stop being the lovely person you are.</p>
+ <p><b>Happy Birthday once again, Anaya! 💜</b></p>
+ <p>With lots of best wishes! 🦋</p>
+ <button onclick="restart()">Read Again ↻</button>
+</div>
+
+</div>
+
+<script>
+let current=0;
+const pages=document.querySelectorAll('.page');
+
+function next(){
+ pages[current].classList.remove('active');
+ current++;
+ pages[current].classList.add('active');
+}
+
+function restart(){
+ pages[current].classList.remove('active');
+ current=0;
+ pages[current].classList.add('active');
+}
+
+for(let i=0;i<15;i++){
+ let h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML=['💗','✨','💜','🌸'][i%4];
+ h.style.left=Math.random()*100+'%';
+ h.style.animationDelay=Math.random()*8+'s';
+ h.style.fontSize=(15+Math.random()*18)+'px';
+ document.body.appendChild(h);
+}
+</script>
+
+</body>
+  </html>
+  
